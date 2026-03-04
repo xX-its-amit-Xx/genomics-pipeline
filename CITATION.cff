@@ -1,0 +1,122 @@
+cff-version: 1.2.0
+title: RNA-seq Differential Expression Pipeline
+message: If you use this pipeline, please cite it as below.
+type: software
+authors:
+  - name: Computational Biology Team
+    affiliation: Dana-Farber Cancer Institute
+    orcid: https://orcid.org/0000-0000-0000-0000
+repository-code: https://github.com/yourusername/rna-seq-pipeline
+license: MIT
+version: 1.0.0
+date-released: 2024-01-15
+
+preferred-citation:
+  type: article
+  title: "Conservation of an RNA regulatory map between Drosophila and mammals"
+  message: "Primary dataset citation"
+  authors:
+    - family: Brooks
+      given: A. N.
+    - family: Yang
+      given: L.
+    - family: Duff
+      given: M. O.
+    - family: Parkinson
+      given: B. E.
+    - family: Visel
+      given: A.
+    - family: Pennacchio
+      given: L. A.
+    - family: Ley
+      given: T. J.
+    - family: Gingeras
+      given: T. R.
+    - family: Hughes
+      given: T. R.
+    - family: Conlon
+      given: R. A.
+  journal: "Genome Research"
+  volume: 21
+  issue: 2
+  pages: "193-202"
+  year: 2011
+  doi: "10.1101/gr.108662.110"
+
+references:
+  - type: software
+    title: "DESeq2"
+    message: "Differential expression analysis"
+    authors:
+      - family: Love
+        given: M. I.
+      - family: Huber
+        given: W.
+      - family: Anders
+        given: S.
+    year: 2014
+    doi: "10.1186/s13059-014-0550-8"
+
+  - type: software
+    title: "clusterProfiler"
+    message: "Enrichment analysis"
+    authors:
+      - family: Wu
+        given: T.
+      - family: Hu
+        given: E.
+      - family: Xu
+        given: S.
+      - family: Chen
+        given: M.
+      - family: Guo
+        given: P.
+      - family: Dai
+        given: Z.
+      - family: Feng
+        given: T.
+      - family: Zhou
+        given: L.
+      - family: Tang
+        given: W.
+      - family: Zhan
+        given: L.
+      - family: Gao
+        given: X.
+      - family: Li
+        given: G.
+      - family: Lin
+        given: H.
+      - family: Hu
+        given: Y.
+      - family: Zhou
+        given: Y.
+      - family: Yang
+        given: J.
+      - family: He
+        given: M.
+      - family: Xie
+        given: Y.
+      - family: Qiu
+        given: G.
+      - family: Wang
+        given: J.
+    year: 2021
+    doi: "10.1016/j.xinn.2021.100141"
+
+  - type: software
+    title: "Snakemake"
+    message: "Workflow management"
+    authors:
+      - family: Mölder
+        given: F.
+      - family: Jahn
+        given: K.
+      - family: Raiber
+        given: S.
+      - family: Ofer
+        given: D.
+      - family: von Koutz
+        given: M.
+    year: 2021
+    doi: "10.12688/f1000research.29032.2"

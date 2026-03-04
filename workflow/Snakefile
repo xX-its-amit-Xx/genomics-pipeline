@@ -1,0 +1,102 @@
+# RNA-seq Differential Expression Pipeline
+# Main Snakefile
+
+import os
+import pandas as pd
+from pathlib import Path
+
+# Load configuration
+configfile: "config/config.yaml"
+
+# Load sample sheet
+samples = pd.read_table(config["samples"])
+SAMPLES = samples["sample_id"].tolist()
+CONDITIONS = samples["condition"].unique().tolist()
+
+# Determine if paired-end
+PAIRED_END = "fastq_2" in samples.columns and samples["fastq_2"].notna().any()
+
+# Demo mode handling
+if config.get("demo", False):
+    DEMO_SUBSAMPLE = config.get("align", {}).get("subsample_reads", 500000)
+else:
+    DEMO_SUBSAMPLE = 0
+
+# Reference files
+GENOME_FASTA = config["reference"]["genome_fasta"]
+GTF = config["reference"]["gtf"]
+GENOME_DIR = config["reference"]["genome_dir"]
+
+# Output directories
+RESULTS_DIR = Path("results")
+QC_DIR = RESULTS_DIR / "qc"
+ALIGN_DIR = RESULTS_DIR / "align"
+COUNTS_DIR = RESULTS_DIR / "counts"
+DESEQ2_DIR = RESULTS_DIR / "deseq2"
+ENRICH_DIR = RESULTS_DIR / "enrich"
+FIGURES_DIR = RESULTS_DIR / "figures"
+REPORT_DIR = RESULTS_DIR / "report"
+
+# Rule targets
+rule all:
+    input:
+        # QC outputs
+        expand(QC_DIR / "fastqc/{sample}_R1_fastqc.html", sample=SAMPLES),
+        # Alignment outputs
+        expand(ALIGN_DIR / "{sample}/Log.final.out", sample=SAMPLES),
+        # Quantification
+        COUNTS_DIR / "counts.txt",
+        COUNTS_DIR / "counts.txt.summary",
+        # DESeq2
+        DESEQ2_DIR / "results.tsv",
+        DESEQ2_DIR / "vst_transformed.txt",
+        # Enrichment
+        ENRICH_DIR / "go_enrichment.tsv",
+        ENRICH_DIR / "kegg_enrichment.tsv",
+        # Figures
+        FIGURES_DIR / "pca.png",
+        FIGURES_DIR / "volcano.png",
+        FIGURES_DIR / "heatmap.png",
+        FIGURES_DIR / "enrichment_dotplot.png",
+        # Report
+        REPORT_DIR / "pipeline_report.html",
+        # MultiQC
+        QC_DIR / "multiqc_report.html"
+
+# Include rule files
+include: "workflow/rules/qc.smk"
+include: "workflow/rules/align.smk"
+include: "workflow/rules/quantify.smk"
+include: "workflow/rules/deseq2.smk"
+include: "workflow/rules/enrich.smk"
+include: "workflow/rules/report.smk"
+
+# Print summary
+onstart:
+    print("="*60)
+    print("RNA-seq Differential Expression Pipeline")
+    print("="*60)
+    print(f"Samples: {len(SAMPLES)}")
+    print(f"Conditions: {CONDITIONS}")
+    print(f"Paired-end: {PAIRED_END}")
+    print(f"Demo mode: {config.get('demo', False)}")
+    print(f"Reference: {config['reference']['species']} ({config['reference']['assembly']})")
+    print("="*60)
+
+onsuccess:
+    print("\n" + "="*60)
+    print("Pipeline completed successfully!")
+    print("="*60)
+    print(f"Results directory: {RESULTS_DIR}")
+    print(f"Report: {REPORT_DIR / 'pipeline_report.html'}")
+    print("="*60)
+
+onerror:
+    print("\n" + "="*60)
+    print("Pipeline failed!")
+    print("="*60)
+    print("Check logs for details:")
+    print(f"  - QC logs: {QC_DIR}")
+    print(f"  - Alignment logs: {ALIGN_DIR}")
+    print(f"  - DESeq2 logs: {DESEQ2_DIR}")
+    print("="*60)

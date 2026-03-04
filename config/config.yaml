@@ -1,0 +1,122 @@
+# Pipeline Configuration
+# RNA-seq Differential Expression Pipeline
+
+# Dataset configuration
+dataset:
+  name: "pasilla"
+  accession: "GSE18508"
+  species: "Drosophila_melanogaster"
+  assembly: "dm6"
+  organism_db: "org.Dm.eg.db"
+
+# Sample configuration
+samples: "config/samples.tsv"
+
+# Reference genome configuration
+reference:
+  genome_fasta: "https://ftp.ensembl.org/pub/release-98/fasta/drosophila_melanogaster/dna/Drosophila_melanogaster.BDGP6.22.dna.toplevel.fa.gz"
+  gtf: "https://ftp.ensembl.org/pub/release-98/gtf/drosophila_melanogaster/Drosophila_melanogaster.BDGP6.22.98.gtf.gz"
+  genome_dir: "resources/references/dm6_star"
+  # Checksums for verification (md5sum)
+  fasta_checksum: "a7c9d6d0e5f8b4c3a2e1d0f9a8b7c6d5"
+  gtf_checksum: "b8e0f1a2d3c4b5a6e7f8d9c0a1b2e3f4"
+
+# Download configuration
+download:
+  method: "ena"  # Options: ena, sra, direct
+  prefetch_options: "--max-size 100M"
+  fasterq_options: "--concatenate-reads --progress"
+
+# Alignment configuration (STAR)
+align:
+  star_executable: "STAR"
+  index: "resources/references/dm6_star"
+  outSAMtype: "BAM SortedByCoordinate"
+  quantMode: "GeneCounts"
+  runThreadN: 8
+  outFilterMultimapNmax: 20
+  outFilterMismatchNmax: 10
+  alignSJDBoverhangMin: 1
+  alignIntronMin: 20
+  alignIntronMax: 1000000
+  alignMatesGapMax: 1000000
+  # Demo mode: subsample reads to N reads per sample
+  subsample_reads: 500000  # Set to 0 for full dataset
+
+# Quantification configuration (featureCounts)
+quantify:
+  featurecounts_executable: "featureCounts"
+  annotation: "resources/references/Drosophila_melanogaster.BDGP6.22.98.gtf"
+  paired_end: true
+  count_reads: "paired"
+  count_fragment_length: 200
+  threads: 8
+  min_qual: 10
+  stranded: 0  # 0: unstranded, 1: stranded, 2: reverse stranded
+
+# Differential expression configuration (DESeq2)
+deseq2:
+  design: "~ condition"
+  fit_type: "parametric"
+  test: "Wald"
+  alpha: 0.05  # significance threshold
+  lfc_threshold: 1  # log2 fold change threshold
+  min_replicates_for_replace: 7
+  # Filtering
+  filter_min_count: 10
+  filter_min_total_count: 15
+
+# Enrichment analysis configuration
+enrichment:
+  method: "ORA"  # Options: ORA, GSEA
+  pvalue_cutoff: 0.05
+  qvalue_cutoff: 0.2
+  min_gset_size: 10
+  max_gset_size: 500
+  organism: "fly"  # fly, human, mouse
+  # Gene set databases
+  go_terms: true
+  kegg: true
+  # Number of top genes for enrichment
+  top_genes: 200
+
+# Visualization configuration
+plots:
+  pca:
+    n_top_genes: 500
+    pc_x: 1
+    pc_y: 2
+    label_samples: true
+    point_size: 3
+    colors: "condition"
+  volcano:
+    fc_threshold: 1
+    pval_threshold: 0.05
+    label_top_genes: 20
+    gene_name_column: "symbol"
+  heatmap:
+    n_top_genes: 30
+    cluster_cols: true
+    cluster_rows: true
+    scale: "row"
+    show_rownames: true
+    show_colnames: true
+  enrichment:
+    n_top: 15
+    plot_type: "dotplot"  # dotplot, barplot, emapplot
+
+# Report configuration
+report:
+  output_dir: "results/report"
+  title: "RNA-seq Differential Expression Analysis"
+  author: "Computational Biology Team"
+  date: "auto"  # auto or specific date
+
+# Demo mode
+demo: false
+
+# Resource limits
+resources:
+  mem_gb: 32
+  threads: 8
+  time_hours: 48

@@ -1,0 +1,12 @@
+name: qc
+channels:
+  - bioconda
+  - conda-forge
+  - defaults
+dependencies:
+  - fastqc=0.12.1
+  - multiqc=1.21
+  - python=3.9
+  - pandas=1.5.3
+  - matplotlib=3.7.1
+  - seaborn=0.12.2

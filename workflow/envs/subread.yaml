@@ -1,0 +1,9 @@
+name: subread
+channels:
+  - bioconda
+  - conda-forge
+  - defaults
+dependencies:
+  - subread=2.0.1
+  - python=3.9
+  - pandas=1.5.3

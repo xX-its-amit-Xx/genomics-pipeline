@@ -1,0 +1,12 @@
+name: star
+channels:
+  - bioconda
+  - conda-forge
+  - defaults
+dependencies:
+  - star=2.7.9a
+  - samtools=1.15
+  - bcftools=1.15
+  - htslib=1.15
+  - python=3.9
+  - pandas=1.5.3

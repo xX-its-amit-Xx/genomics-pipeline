@@ -1,0 +1,10 @@
+name: sra
+channels:
+  - bioconda
+  - conda-forge
+  - defaults
+dependencies:
+  - sra-tools=3.0.6
+  - python=3.9
+  - pandas=1.5.3
+  - tqdm=4.65.0

@@ -1,0 +1,8 @@
+sample_id	condition	fastq_1	fastq_2	accession
+ untreated_1	control	SRR031714.1	SRR031714.2	SRR031714
+ untreated_2	control	SRR031715.1	SRR031715.2	SRR031715
+ untreated_3	control	SRR031716.1	SRR031716.2	SRR031716
+ treated_1	treated	SRR031717.1	SRR031717.2	SRR031717
+ treated_2	treated	SRR031718.1	SRR031718.2	SRR031718
+ treated_3	treated	SRR031719.1	SRR031719.2	SRR031719
+ treated_4	treated	SRR031720.1	SRR031720.2	SRR031720
