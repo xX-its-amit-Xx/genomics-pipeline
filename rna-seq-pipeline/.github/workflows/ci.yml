@@ -1,0 +1,25 @@
+name: "CI pipeline"
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup Conda
+        uses: conda-incubator/setup-miniconda@v2
+        with:
+          auto-update-conda: true
+          activate-environment: rna-seq-pipeline
+          environment-file: environment.yml
+
+      - name: Run Snakemake Smoke Test
+        shell: bash -l {0}
+        run: |
+          snakemake -n --config is_demo=true

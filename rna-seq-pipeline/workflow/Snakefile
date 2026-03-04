@@ -1,0 +1,28 @@
+configfile: "config/config.yaml"
+
+import pandas as pd
+
+# Load sample sheet based on demo mode
+if config.get("is_demo", False):
+    samples = pd.read_csv(config["demo_samples"], sep="\t").set_index("sample_id", drop=False)
+else:
+    samples = pd.read_csv(config["samples"], sep="\t").set_index("sample_id", drop=False)
+
+SAMPLES = samples.index.tolist()
+
+rule all:
+    input:
+        "results/qc/multiqc_report.html",
+        "results/counts/all_counts.txt",
+        "results/deseq2/deseq2_results.csv",
+        "results/enrichment/enrichment_results.csv",
+        "results/figures/pca_plot.png",
+        "results/report/report.html"
+
+include: "rules/download.smk"
+include: "rules/qc.smk"
+include: "rules/align.smk"
+include: "rules/quantify.smk"
+include: "rules/deseq2.smk"
+include: "rules/enrich.smk"
+include: "rules/report.smk"

@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+authors:
+  - family-names: "Computational"
+    given-names: "Biologist"
+    affiliation: "Dana-Farber/Broad Institute"
+title: "RNA-Seq Differential Expression Pipeline"
+version: 1.0.0
+date-released: 2024-05-20
+url: "https://github.com/your-org/rna-seq-pipeline"
+description: "An end-to-end, reproducible RNA-seq pipeline using Snakemake, STAR, featureCounts, and DESeq2."

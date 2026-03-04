@@ -1,0 +1,53 @@
+---
+title: "RNA-Seq Differential Expression Report"
+author: "Computational Biology Pipeline"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+## Introduction
+
+This report summarizes the results of the RNA-seq differential expression analysis pipeline. The pipeline processes raw FASTQ files, aligns them to a reference genome, quantifies gene expression, performs differential expression analysis, and identifies enriched biological pathways.
+
+## Quality Control
+
+Quality control of raw reads was performed using FastQC and summarized with MultiQC. 
+(Please refer to the `results/qc/multiqc_report.html` for detailed read quality metrics.)
+
+## Principal Component Analysis
+
+PCA was performed on variance-stabilized transformed (VST) counts to assess sample clustering and identify potential batch effects or outliers.
+
+![PCA Plot](../figures/pca_plot.png)
+
+## Differential Expression
+
+Differential expression analysis was performed using DESeq2. The volcano plot highlights genes that are significantly up- or down-regulated between the conditions.
+
+![Volcano Plot](../figures/volcano_plot.png)
+
+### Top Differentially Expressed Genes
+
+A heatmap of the top differentially expressed genes provides a visual summary of expression patterns across samples.
+
+![Heatmap](../figures/heatmap.png)
+
+## Pathway Enrichment
+
+Gene Ontology (GO) enrichment analysis was performed on the significant differentially expressed genes to identify enriched biological processes.
+
+![Enrichment Plot](../figures/enrichment_dotplot.png)
+
+## What We Learned
+
+Based on the preliminary analysis (which uses a demo subset of reads):
+- **Top Regulated Genes:** The heatmap and volcano plot identify the most significantly altered genes between the Mock and Infected conditions.
+- **Enriched Pathways:** The GO enrichment analysis highlights key biological processes, such as immune or stress responses, that are activated upon infection.
+- **Batch Effects:** The PCA plot helps confirm whether samples cluster primarily by biological condition rather than technical artifacts.
+
+## Limitations & Next Steps
+
+- **Sequencing Depth:** This demo run uses a highly subsampled dataset for speed. Full biological interpretation requires running on the complete dataset.
+- **Confounders:** The current design assumes a simple two-group comparison. Future analyses should account for covariates (e.g., sex, age, batch) if present.
+- **Sample Size:** With only a few replicates per condition, statistical power may be limited. Larger cohorts would provide more robust results.
+- **Alignment:** STAR was used for rapid, accurate alignment. Alternative aligners (e.g., HISAT2) could be evaluated if computational resources are constrained.

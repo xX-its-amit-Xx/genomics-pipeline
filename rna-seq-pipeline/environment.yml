@@ -1,0 +1,10 @@
+name: rna-seq-pipeline
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - snakemake-minimal >=7.32.4
+  - mamba
+  - pandas
+  - pyyaml

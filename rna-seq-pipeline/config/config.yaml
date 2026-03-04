@@ -1,0 +1,27 @@
+samples: config/samples.tsv
+demo_samples: config/demo_samples.tsv
+is_demo: true # Set to true to run the fast demo mode (subsamples reads)
+demo_reads: 10000
+
+# Genome references
+genome:
+  build: "hg38"
+  # Ensembl GRCh38 release 106 (use subset for demo if possible, but here we just use standard links)
+  # For demo purposes, we will use chromosome 21 or a very small region if possible, or just the whole genome if user has resources.
+  # Given the constraints, we'll provide the links but in demo mode we could just use a tiny reference.
+  fasta_url: "ftp://ftp.ensembl.org/pub/release-106/fasta/homo_sapiens/dna/Homo_sapiens.GRCh38.dna.primary_assembly.fa.gz"
+  gtf_url: "ftp://ftp.ensembl.org/pub/release-106/gtf/homo_sapiens/Homo_sapiens.GRCh38.106.gtf.gz"
+  star_index: "resources/references/star_index"
+
+# Tool parameters
+params:
+  star:
+    additional_args: "--outFilterType BySJout --outFilterMultimapNmax 20 --alignSJoverhangMin 8 --alignSJDBoverhangMin 1 --outFilterMismatchNmax 999 --outFilterMismatchNoverReadLmax 0.04 --alignIntronMin 20 --alignIntronMax 1000000 --alignMatesGapMax 1000000"
+  featurecounts:
+    additional_args: "-p -B -C" # Paired-end
+  deseq2:
+    alpha: 0.05
+    lfc_threshold: 1.0
+  enrichment:
+    organism: "hsa" # KEGG organism code
+    org_db: "org.Hs.eg.db"

@@ -1,0 +1,25 @@
+cluster:
+  mkdir -p profiles/slurm/logs/{rule} &&
+  sbatch
+    --partition={resources.partition}
+    --cpus-per-task={threads}
+    --mem={resources.mem_mb}
+    --time={resources.time}
+    --job-name=smk-{rule}-{wildcards}
+    --output=profiles/slurm/logs/{rule}/{rule}-{wildcards}-%j.out
+    --error=profiles/slurm/logs/{rule}/{rule}-{wildcards}-%j.err
+default-resources:
+  - partition=standard
+  - mem_mb=4000
+  - time="02:00:00"
+restart-times: 3
+max-jobs-per-second: 10
+max-status-checks-per-second: 1
+local-cores: 1
+latency-wait: 60
+jobs: 50
+keep-going: True
+rerun-incomplete: True
+printshellcmds: True
+scheduler: greedy
+use-conda: True

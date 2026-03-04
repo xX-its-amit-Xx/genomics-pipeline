@@ -1,0 +1,7 @@
+sample_id	condition	run_accession
+Mock_1	Mock	SRR11933250
+Mock_2	Mock	SRR11933251
+Mock_3	Mock	SRR11933252
+Infected_1	Infected	SRR11933253
+Infected_2	Infected	SRR11933254
+Infected_3	Infected	SRR11933255
